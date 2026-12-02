@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090b1c">
+  <title>KHALE — Crystal Rush</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b1c;--panel:rgba(22,27,58,.78);--line:rgba(162,177,255,.2);--cyan:#5ee7ff;--violet:#a78bfa;--gold:#ffda8a;--text:#f5f6ff;--muted:#a9afd0}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 12%,#24235b 0,#111632 34%,var(--bg) 72%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);touch-action:manipulation}
+    body{display:flex;align-items:center;justify-content:center;padding:14px;min-height:100dvh}
+    .shell{position:relative;width:min(100%,520px);height:min(92dvh,850px);min-height:540px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(155deg,rgba(24,30,68,.94),rgba(8,12,30,.97));box-shadow:0 24px 80px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08)}
+    .glow{position:absolute;width:270px;height:270px;border-radius:50%;filter:blur(75px);opacity:.2;pointer-events:none;background:#5b7cff;top:-130px;left:-70px}
+    header{position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;z-index:2}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#62e9ff,#8a6cff);color:#10142d;font-size:23px;font-weight:900;box-shadow:0 8px 26px #5ee7ff30}
+    .brand h1{font-size:17px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:2px}
+    .live{font-size:11px;color:#91f5d0;border:1px solid #5ce5be50;background:#5ce5be12;border-radius:99px;padding:7px 10px}
+    .stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px 14px;z-index:2}
+    .stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:15px;padding:10px 8px;text-align:center}.stat small{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.stat b{font-size:21px;font-variant-numeric:tabular-nums}
+    .arena{position:relative;margin:0 14px;height:calc(100% - 215px);min-height:300px;border:1px solid rgba(133,160,255,.2);border-radius:23px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(59,76,151,.27),rgba(12,17,42,.88) 65%),linear-gradient(135deg,#151b42,#0c102b);touch-action:pan-y}
+    .arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(147,170,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(147,170,255,.045) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .hint{position:absolute;top:15px;left:0;right:0;text-align:center;color:#adb6df;font-size:11px;z-index:2;pointer-events:none}
+    .target{position:absolute;width:66px;height:66px;border-radius:50%;border:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff 0 4%,#b4fbff 8%,#6beaff 28%,#4c6cff 65%,#3430a8 100%);box-shadow:0 0 18px #65eaffaa,0 0 42px #6866ffaa,inset 0 0 12px #fff9;z-index:3;cursor:pointer;transform:translate(-50%,-50%);animation:pulse 1s ease-in-out infinite alternate}
+    .target:after{content:"✦";font-size:25px;color:#fff;text-shadow:0 0 12px white}
+    @keyframes pulse{from{filter:brightness(.92);scale:.94}to{filter:brightness(1.25);scale:1.04}}
+    .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(8,11,30,.6);backdrop-filter:blur(4px);z-index:5}
+    .card{width:100%;max-width:330px}.card .emblem{font-size:55px;filter:drop-shadow(0 0 18px #70dcff66);margin-bottom:9px}.card h2{font-size:25px;margin:0 0 8px}.card p{color:#b4bbdc;font-size:13px;line-height:1.9;margin:0 0 20px}
+    button{font:inherit;cursor:pointer}.primary{border:0;border-radius:15px;padding:13px 22px;width:100%;font-weight:800;color:#0b1230;background:linear-gradient(100deg,#67eeff,#b2a1ff);box-shadow:0 10px 30px #5deaff26}.secondary{border:1px solid var(--line);border-radius:14px;padding:11px 16px;width:100%;color:#e6e9ff;background:#ffffff0b;margin-top:9px}
+    footer{position:relative;z-index:2;padding:13px 18px 17px;text-align:center;color:#828caf;font-size:10px;line-height:1.8}
+    .toast{position:absolute;top:68px;left:50%;transform:translateX(-50%);background:#161d41;border:1px solid var(--line);padding:8px 13px;border-radius:99px;color:#e8ecff;font-size:12px;opacity:0;transition:.2s;z-index:10;white-space:nowrap;pointer-events:none}.toast.show{opacity:1}
+    @media(max-height:650px){.shell{height:96dvh;min-height:0}.arena{height:calc(100% - 195px)}.card .emblem{font-size:40px}.card h2{font-size:21px}.card p{margin-bottom:12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="glow"></div>
+    <header>
+      <div class="brand"><div class="logo">K</div><div><h1>KHALE</h1><small>CRYSTAL RUSH · ARCADE</small></div></div>
+      <div class="live">● آماده بازی</div>
+    </header>
+    <section class="stats">
+      <div class="stat"><small>امتیاز</small><b id="score">0</b></div>
+      <div class="stat"><small>زمان</small><b id="time">30</b></div>
+      <div class="stat"><small>رکورد این دور</small><b id="best">0</b></div>
+    </section>
+    <section class="arena" id="arena" aria-label="محیط بازی">
+      <div class="hint" id="hint">برای گرفتن کریستال‌ها روی آن‌ها ضربه بزن</div>
+      <button class="target" id="target" aria-label="گرفتن کریستال"></button>
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <div class="emblem">💎</div>
+          <h2 id="headline">کریستال‌راش</h2>
+          <p id="description">۳۰ ثانیه فرصت داری تا هرچقدر می‌توانی کریستال جمع کنی. هر ضربه موفق یک امتیاز دارد. آماده‌ای؟</p>
+          <button class="primary" id="startBtn">شروع بازی</button>
+          <button class="secondary" id="shareBtn" style="display:none">اشتراک امتیاز در تلگرام</button>
+        </div>
+      </div>
+    </section>
+    <footer>یک بازی آرکید کوتاه از KHALE · بدون ثبت کوکی و بدون ارسال اطلاعات شخصی</footer>
+    <div class="toast" id="toast"></div>
+  </main>
+<script src="https://telegram.org/js/games.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const arena = $('arena'), target = $('target'), overlay = $('overlay');
+  let score = 0, seconds = 30, timer = null, running = false, best = 0;
+  const launchToken = new URLSearchParams(window.location.search).get('launch');
+  const showToast = (msg) => { const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1000); };
+  const update = () => { $('score').textContent=score; $('time').textContent=seconds; $('best').textContent=best; };
+  function moveTarget(){
+    const r=arena.getBoundingClientRect();
+    const pad=48;
+    const x=pad+Math.random()*Math.max(1,r.width-pad*2);
+    const y=70+Math.random()*Math.max(1,r.height-130);
+    target.style.left=x+'px'; target.style.top=y+'px';
+  }
+  async function sendScore(){
+    if(!launchToken){
+      $('description').textContent += ' (برای ثبت رکورد، بازی را از داخل تلگرام اجرا کن.)';
+      return;
+    }
+    try{
+      const response = await fetch('/api/score', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({launch:launchToken, score:score})
+      });
+      const result = await response.json();
+      if(response.ok && result.ok){
+        $('description').textContent += ' رکوردت به جدول امتیاز تلگرام ارسال شد.';
+        if(typeof window.TelegramGameProxy !== 'undefined' && typeof window.TelegramGameProxy.shareScore === 'function'){
+          $('shareBtn').style.display='block';
+        }
+      } else {
+        $('description').textContent += ' ثبت رکورد ناموفق بود؛ دوباره از داخل تلگرام امتحان کن.';
+      }
+    } catch(err){
+      $('description').textContent += ' ارتباط با سرور ثبت رکورد برقرار نشد.';
+    }
+  }
+  function finish(){
+    running=false; clearInterval(timer); target.style.display='none';
+    best=Math.max(best,score); update();
+    $('headline').textContent='پایان بازی!';
+    $('description').textContent=`عالی بود! ${score} کریستال جمع کردی. در حال ثبت رکورد...`;
+    $('startBtn').textContent='بازی دوباره';
+    $('shareBtn').style.display='none';
+    overlay.style.display='flex';
+    sendScore();
+  }
+  function start(){
+    score=0; seconds=30; running=true; update(); overlay.style.display='none'; target.style.display='flex'; moveTarget();
+    $('hint').textContent='سریع ضربه بزن؛ فقط ۳۰ ثانیه فرصت داری!';
+    clearInterval(timer);
+    timer=setInterval(()=>{ seconds--; update(); if(seconds<=0) finish(); },1000);
+  }
+  target.addEventListener('pointerdown',(e)=>{
+    e.preventDefault(); if(!running)return;
+    score++; update(); moveTarget();
+    if(score>0 && score%10===0) showToast('🔥 عالی! '+score+' امتیاز');
+  });
+  $('startBtn').addEventListener('click',()=>{
+    $('shareBtn').style.display='none';
+    start();
+  });
+  $('shareBtn').addEventListener('click',()=>{
+    if(typeof window.TelegramGameProxy !== 'undefined' && typeof window.TelegramGameProxy.shareScore === 'function'){
+      window.TelegramGameProxy.shareScore();
+    } else {
+      showToast('اشتراک امتیاز فقط داخل تلگرام فعال است.');
+    }
+  });
+  window.addEventListener('resize',()=>{if(running)moveTarget();});
+  update();
+})();
+</script>
+</body>
+</html>
